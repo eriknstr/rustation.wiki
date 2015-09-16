@@ -216,3 +216,58 @@ you boot up the console:
 
 Congratulations, you can now ditch Windows, from this point we can do
 everything from a decent OS.
+
+## Catflap4linux
+
+In order to control the Playstation through the Xplorer FX module in
+linux you'll need to build the `catflap` command line utility, you can find the source here:
+
+[https://github.com/hkzlab/catflap4linux](https://github.com/hkzlab/catflap4linux)
+
+Use `catflap help` to display the various commands supported by the
+utility. You can dump/upload the contents of the RAM and Video RAM,
+dump and restore the contents of memory cards. And of course, you can
+upload your own programs!
+
+For instance you can try to run this simple executable: [helloworld.psexe]
+(https://raw.githubusercontent.com/wiki/simias/psx-rs/assets/helloworld.psexe).
+
+Simply start the console and execute:
+
+```
+catflap run helloworld.psexe
+```
+
+You shoud see a gradient appearing on the screen for a few seconds:
+
+![helloworld](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/psx-helloworld.jpg)
+
+You should also see a "Hello, world!" message in catflap's output: it
+forwards the console's serial port to the command's standard output.
+
+Sometimes while using catflap if I reset my console it won't restart,
+I end up on a black screen. This seems to happen when the parallel
+port in is a weird state that locks the Xplorer for some reason. When
+that happens you can just start the "catflap run" command and then
+restart the console, it usually unlocks it. Unplugging the parallel
+port works as well but it's more annoying...
+
+## Writing your own programs
+
+That should be the subject of an other guide but basically you'll need
+a toolchain targetting `mipsel-unknown-elf`. At least an assembler but
+you can use a full C compiler. There's an unofficial [PSX
+SDK](https://github.com/simias/psxsdk) available online that you can
+use, it basically lets you build a GCC crosscompiler and provides a
+bunch of handy libraries (especially if you plan to program a game).
+
+My tests written in assembly are available in my [psx-hardware-tests
+repository](https://github.com/simias/psx-hardware-tests).
+
+I wrote a small utility in Rust to convert the ELF binaries generated
+by gcc/binutils to the "EXE" format used on the playstation:
+[elf2psxe](https://github.com/simias/psx-sdk-rs/tree/master/elf2psexe).
+
+There's a similar utility in the PSX SDK mentionned above.
+
+Good luck!
