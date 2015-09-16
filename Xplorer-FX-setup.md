@@ -73,7 +73,9 @@ module but it definitely won't work out of the box.
 I'm using a "LogiLink PC-0013" card connected on a PCI slot. Linux
 recognizes it as:
 
-`Parallel controller: MosChip Semiconductor Technology Ltd. PCI 9865 Multi-I/O Controller`
+```
+Parallel controller: MosChip Semiconductor Technology Ltd. PCI 9865 Multi-I/O Controller
+```
 
 * Parallel cable with DB25 connectors
 
@@ -148,3 +150,69 @@ inpout32.dll and the Caetla 0.34 ROM in a zip archive:
 [x-killer_caetla.zip]
 (https://raw.githubusercontent.com/wiki/simias/psx-rs/assets/x-killer_caetla.zip).
 
+Before you run the `x-killer.exe` program you need to make sure the
+`inpout32.dll` sees your parallel port and is correctly initialized.
+
+In order to do this you must start a command line session *with
+administrator priviledges* in order for the inpout32 library to gain
+access to the parallel port. On Windows XP you should be administrator
+by default, on later versions you'll have to hunt the `Command Prompt`
+progam in the start menu, right click it and select "run as
+administrator".
+
+From this administrator command prompt `cd` to the directory
+containing the `inpout32.dll` file and run:
+
+```
+rundll32 inpout32.dll,Info
+```
+
+This should pop a new window up that will look like this:
+
+![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/inpout32-admin-loaded.png)
+
+Make sure you have the green "Kernel-mode driver is loaded"
+message. If that's not the case it probably mean that you're not
+running the command with administrator privileges.
+
+You should also see your parallel interface appearing in one of the
+three "LPT" entries at the top, if all three are "free" it means that
+it didn't recognize the parallel port. Make sure the drivers are
+correctly installed (check the Windows Device Manager) and attempt to
+reboot the computer and start the procedure again (admin command
+prompt -> rundll32).
+
+If the input32.dll is correctly initialized you're good to go.
+
+Connect the computer's parallel port to the Xplorer's FX side port if
+it's not already done, start the console and fire up `x-killer.exe`
+(it should be in the same directory as the `inpout32.dll`).
+
+You shoud can mess around in x-killer's interface: it lets dump memory
+cards, reset the console and many other things. More importantly it
+will let us reflash the module with Caetla so that we can use it in Linux.
+
+In order to do this find `Tools -> ROM Manager` in x-killer's menu. In
+the file selector dialog select the `Caetla.034` file provided in the
+archive. There are other versions of Caetla out there (up to `037` I
+think) but x-killer only seems to support this one and it works fine
+in my experience.
+
+You'll see that x-killer is able to display some details about the ROM
+in the "ROM Information" portion of the dialog:
+
+![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/x-killer-rom-manager.png)
+
+If everything looks fine, if you're sure that the Xplorer FX is well
+secured at the back of your console and you don't risk having a power
+outage within the next minute or so it's time to make the big jump:
+press the "Upgrade" button and x-killer will attempt to flash Caetla
+on the module.
+
+If everything went as planned you should now see Caetla's menu when
+you boot up the console:
+
+![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/caetla-0.34.png)
+
+Congratulations, you can now ditch Windows, from this point we can do
+everything from a decent OS.
