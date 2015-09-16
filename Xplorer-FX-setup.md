@@ -104,9 +104,9 @@ it can get pretty dusty after a decade or two.
 
 If it still doesn't work the worst case scenario is that the module is
 broken or has a bad firmware (the Playstation BIOS looks for a special
-"Licensed by Sony Computer Entertainment Inc." at the beginning of the
-module's ROM before it attempts to run its code, if the ROM is bad the
-BIOS will ignore it and continue as usual).
+"Licensed by Sony Computer Entertainment Inc." byte string at the
+beginning of the module's ROM before it attempts to run its code, if
+the ROM is bad the BIOS will ignore it and continue as usual).
 
 If you can't get the Xplorer-FX to work on your console you should try
 on an other one to make sure the module's the problem. If it really
@@ -122,3 +122,29 @@ For this reason it can be a good idea to screw the module in the
 console once you made sure that it works properly, this way you don't
 risk unplugging it by mistake (and that's quite easy to do when the
 big Parallel cable is plugged in the module).
+
+## Flashing Caetla 0.34
+
+The next step is to replace the Xplorer FX factory ROM with
+Caetla. Unfortunately I don't think there's any open source tool to do
+that, the only working program I've found runs on Windows (tested on
+Windows 7).
+
+So take your favourite Windows PC, install a parallel port PCI/PCIe
+card if it doesn't have one on the motherboard and make sure the
+drivers are correctly installed.
+
+Next you'll need to use a program called "x-killer" by Tim
+Schuerewegen. As far as I know it's the only Xplorer flashing program
+left that will work with a modern Windows version. All the other tools
+I've found rely on raw parallel port access which is only possible in
+Windows 9x...
+
+Tim has been nice enough to make me an updated x-killer binary that
+uses the "inpout32.dll" library to work on later Windows versions.
+
+For convenience I've bundled this updated version of x-killer, the
+inpout32.dll and the Caetla 0.34 ROM in a zip archive:
+[x-killer_caetla.zip]
+(https://raw.githubusercontent.com/wiki/simias/psx-rs/assets/x-killer_caetla.zip).
+
