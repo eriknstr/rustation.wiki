@@ -1,6 +1,6 @@
 # Xplorer FX setup
 
-![Setup](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/xplorer-setup.jpg)
+![Setup](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-setup.jpg)
 
 ## Introduction
 
@@ -12,7 +12,7 @@ cards etc...
 
 ## Shopping list
 
-![Shopping list](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/xplorer-shoppinglist.jpg)
+![Shopping list](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-shoppinglist.jpg)
 
 * Compatible Playstation
 
@@ -33,7 +33,7 @@ Here are two of my consoles featuring a parallel I/O port: a PAL
 SCPH-1002 and a PAL SCPH-7502 stacked on top with the Xplorer FX
 module connected.
 
-![Parallel I/O connector](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/psx-parallel-connectors.jpg)
+![Parallel I/O connector](https://raw.githubusercontent.com/wiki/simias/rustation/images/psx-parallel-connectors.jpg)
 
 Note that there's a little screw in lone hole at the back of the
 Xplorer module that can be used to secure it to the console instead of
@@ -91,7 +91,7 @@ port and making sure switch on the top of the module is `ON` you can
 turn the console on and you should see the original Xplorer FX ROM's
 menu displayed on the console's video output:
 
-![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/xplorer-original-rom.png)
+![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-original-rom.png)
 
 This default ROM is probably very nice if you want to cheat at
 videogames but it's not great for developping and running code. For
@@ -148,7 +148,7 @@ uses the "inpout32.dll" library to work on later Windows versions.
 For convenience I've bundled this updated version of x-killer, the
 inpout32.dll and the Caetla 0.34 ROM in a zip archive:
 [x-killer_caetla.zip]
-(https://raw.githubusercontent.com/wiki/simias/psx-rs/assets/x-killer_caetla.zip).
+(https://raw.githubusercontent.com/wiki/simias/rustation/assets/x-killer_caetla.zip).
 
 Before you run the `x-killer.exe` program you need to make sure the
 `inpout32.dll` sees your parallel port and is correctly initialized.
@@ -169,7 +169,7 @@ rundll32 inpout32.dll,Info
 
 This should pop a new window up that will look like this:
 
-![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/inpout32-admin-loaded.png)
+![Xplorer FX original ROM](https://raw.githubusercontent.com/wiki/simias/rustation/images/inpout32-admin-loaded.png)
 
 Make sure you have the green "Kernel-mode driver is loaded"
 message. If that's not the case it probably mean that you're not
@@ -201,7 +201,7 @@ in my experience.
 You'll see that x-killer is able to display some details about the ROM
 in the "ROM Information" portion of the dialog:
 
-![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/x-killer-rom-manager.png)
+![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/rustation/images/x-killer-rom-manager.png)
 
 If everything looks fine, if you're sure that the Xplorer FX is well
 secured at the back of your console and you don't risk having a power
@@ -212,7 +212,7 @@ on the module.
 If everything went as planned you should now see Caetla's menu when
 you boot up the console:
 
-![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/caetla-0.34.png)
+![X-killer ROM manager](https://raw.githubusercontent.com/wiki/simias/rustation/images/caetla-0.34.png)
 
 Congratulations, you can now ditch Windows, from this point we can do
 everything from a decent OS.
@@ -230,7 +230,7 @@ dump and restore the contents of memory cards. And of course, you can
 upload your own programs!
 
 For instance you can try to run this simple executable: [helloworld.psexe]
-(https://raw.githubusercontent.com/wiki/simias/psx-rs/assets/helloworld.psexe).
+(https://raw.githubusercontent.com/wiki/simias/rustation/assets/helloworld.psexe).
 
 Simply start the console and execute:
 
@@ -240,7 +240,7 @@ catflap run helloworld.psexe
 
 You shoud see a gradient appearing on the screen for a few seconds:
 
-![helloworld](https://raw.githubusercontent.com/wiki/simias/psx-rs/images/psx-helloworld.jpg)
+![helloworld](https://raw.githubusercontent.com/wiki/simias/rustation/images/psx-helloworld.jpg)
 
 You should also see a "Hello, world!" message in catflap's output: it
 forwards the console's serial port to the command's standard output.

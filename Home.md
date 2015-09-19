@@ -1,1 +1,1 @@
-Welcome to the psx-rs wiki!
+Welcome to the Rustation wiki!
