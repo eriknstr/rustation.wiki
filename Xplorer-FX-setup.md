@@ -188,7 +188,7 @@ Connect the computer's parallel port to the Xplorer's FX side port if
 it's not already done, start the console and fire up `x-killer.exe`
 (it should be in the same directory as the `inpout32.dll`).
 
-You shoud can mess around in x-killer's interface: it lets dump memory
+You can mess around in x-killer's interface: it let's you dump memory
 cards, reset the console and many other things. More importantly it
 will let us reflash the module with Caetla so that we can use it in Linux.
 
