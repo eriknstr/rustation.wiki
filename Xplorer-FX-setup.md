@@ -111,7 +111,7 @@ beginning of the module's ROM before it attempts to run its code, if
 the ROM is bad the BIOS will ignore it and continue as usual).
 
 If you can't get the Xplorer-FX to work on your console you should try
-on an other one to make sure the module's the problem. If it really
+another one to make sure the module's the problem. If it really
 turns out that the module's bricked you could probably try to salvage
 it by continuing this procedure and attempting to flash a new
 firmware.
@@ -254,7 +254,7 @@ port works as well but it's more annoying...
 
 ## Writing your own programs
 
-That should be the subject of an other guide but basically you'll need
+That should be the subject of another guide but basically you'll need
 a toolchain targetting `mipsel-unknown-elf`. At least an assembler but
 you can use a full C compiler. There's an unofficial [PSX
 SDK](https://github.com/simias/psxsdk) available online that you can
