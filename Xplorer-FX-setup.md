@@ -51,6 +51,15 @@ make them useless for our purposes.
 Of course those modules are no longer being produced but they're not
 difficult to find online in my experience.
 
+You can even find differences amongst different FX modules, there are
+various EEPROM configurations. I don't know if all are supported by
+X-killer, for reference here's what my Xplorer FX module's PCB looks
+like:
+
+![Xplorer FX PCB front](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-pcb-front.jpg)
+
+![Xplorer FX PCB back](https://raw.githubusercontent.com/wiki/simias/rustation/images/xplorer-pcb-back.jpg)
+
 * PC running Windows
 
 I tested with Windows 7 but it should work with earlier versions.
