@@ -261,6 +261,19 @@ that happens you can just start the "catflap run" command and then
 restart the console, it usually unlocks it. Unplugging the parallel
 port works as well but it's more annoying...
 
+## Dumping the BIOS
+
+You can easily dump your console's BIOS using catflap. The BIOS is
+memory mapped at address `0x1fc00000` and is 512kB big so we can dump
+it using:
+
+```
+catflap down bios.bin 0x1fc00000 0x80000
+```
+
+Where `bios.bin` is the name of the output file. The command will take
+a little while to complete (around 15s on my machine).
+
 ## Writing your own programs
 
 That should be the subject of another guide but basically you'll need
